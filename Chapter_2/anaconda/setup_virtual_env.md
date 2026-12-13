@@ -1,8 +1,8 @@
-###### Create a python virtual environment with python3.8
+###### Create a python virtual environment with python3.13
 
 Create virtual environment named venc
 
-    python3.8 -m venv env
+    python3.13 -m venv env
     
 
 Activate the created python virtual environment

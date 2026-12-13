@@ -63,7 +63,7 @@ if is_debug:
 # cumulative explained variance (cumulative sum explained by i + 1)
 plt.plot(np.cumsum(pca.explained_variance_ratio_))
 # x axis and y axis scale
-plt.xlim(0, 8, 1)
+plt.xlim(0, 8)
 plt.ylim([0, 1])
 # x axis and y axis labels
 plt.xlabel('# components')

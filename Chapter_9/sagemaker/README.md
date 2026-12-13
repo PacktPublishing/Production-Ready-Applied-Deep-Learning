@@ -5,4 +5,4 @@ In the second half of the chapter, we introduce SageMaker-based deployment. We d
 * [Inference endpoint for TensorFlow](./tf-inference.ipynb)
 * [Inference endpoint for TensorFlow trained model file](./tf_modelfile_deploy.ipynb)
 * [Inference endpoint for PyTorch](./pytorch-inference.ipynb)
-* [Elastic Inference (EI) accelerator](./ei-inference.ipynb)
+* [Inference endpoint for TensorFlow (without the retired Elastic Inference)](./ei-inference.ipynb)

@@ -9,7 +9,7 @@ def fill_missing_values(in_file, out_file):
         # Read the Google Scholar crawled & saved CSV file "output.csv"
         df = pd.read_csv(in_file)
         # Fill out the empty "affiliation" with "na"
-        df.affiliation.fillna(value="na", inplace=True)
+        df["affiliation"] = df["affiliation"].fillna(value="na")
         # verify for "na" values which is the default for missing
         print(df["affiliation"].unique())
         # writing to csv file

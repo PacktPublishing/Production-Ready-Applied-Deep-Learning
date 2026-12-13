@@ -1,4 +1,4 @@
-FROM 763104351884.dkr.ecr.us-east-1.amazonaws.com/tensorflow-training:2.9.1-cpu-py39-ubuntu20.04-ec2
+FROM 763104351884.dkr.ecr.us-east-1.amazonaws.com/tensorflow-training:2.21.0-cpu-py312-amzn2023-sagemaker
 
 RUN python -m pip install --upgrade pip
 RUN pip install --upgrade protobuf
@@ -8,13 +8,12 @@ RUN pip install numpy scipy pandas
 
 RUN pip install matplotlib seaborn
 
-# Install required packages to enable the SageMaker Python SDK and the smdebug library
+# Install required packages to enable the SageMaker Python SDK
 RUN pip install sagemaker sagemaker-training
-RUN pip install smdebug
 RUN pip install tensorflow
 RUN pip install torch torchvision torchaudio pytorch-lightning
 #
-RUN pip install tensorflow_model_optimization
+RUN pip install tensorflow_model_optimization tf-keras
 RUN pip install mlflow dvc wandb
 
 RUN pip install tqdm pandasql
@@ -22,7 +21,7 @@ RUN pip install tqdm pandasql
 RUN pip install notebook jupyterhub jupyterlab
 
 #
-RUN pip install ipywidgets widgetsnbextension pandas-profiling
+RUN pip install ipywidgets widgetsnbextension ydata-profiling
 
 CMD ["jupyter nbextension enable --py widgetsnbextension"]
 
@@ -38,40 +37,6 @@ RUN pip install scikit-learn --upgrade
 
 #
 
-ENV HOROVOD_WITH_TENSORFLOW=1
-ENV HOROVOD_WITH_PYTORCH=1
-ENV HOROVOD_WITHOUT_SPARK=1
-ENV HOROVOD_WITHOUT_MXNET=1
-
-
-# Install Open MPI
-RUN mkdir /tmp/openmpi && \
-    cd /tmp/openmpi && \
-    wget https://www.open-mpi.org/software/ompi/v4.0/downloads/openmpi-4.0.0.tar.gz && \
-    tar zxf openmpi-4.0.0.tar.gz && \
-    cd openmpi-4.0.0 && \
-    ./configure --enable-orterun-prefix-by-default && \
-    make -j $(nproc) all && \
-    make install && \
-    ldconfig && \
-    rm -rf /tmp/openmpi
-
-ENV LD_LIBRARY_PATH=/usr/local/lib/openmpi
-RUN ldconfig
-
-# Install Horovod
-RUN HOROVOD_WITH_TENSORFLOW=1 HOROVOD_WITH_PYTORCH=1 \
-    pip install --no-cache-dir horovod
-
-# Install OpenSSH for MPI to communicate between containers
-RUN apt-get install -y --no-install-recommends openssh-client openssh-server && \
-    mkdir -p /var/run/sshd
-
-# Allow OpenSSH to talk to containers without asking for confirmation
-RUN cat /etc/ssh/ssh_config | grep -v StrictHostKeyChecking > /etc/ssh/ssh_config.new && \
-    echo "    StrictHostKeyChecking no" >> /etc/ssh/ssh_config.new && \
-    mv /etc/ssh/ssh_config.new /etc/ssh/ssh_config
-
 #
 RUN pip install ray
 
@@ -79,22 +44,21 @@ RUN pip install ray
 RUN pip install onnx onnxruntime tf2onnx
 
 #
-RUN pip install shap eli5 lime
+RUN pip install shap lime
 
 # java, spark, hadoop
-ARG spark_version="3.1.2"
-ARG hadoop_version="3.2"
-ARG spark_checksum="2385CB772F21B014CE2ABD6B8F5E815721580D6E8BC42A26D70BBCDDA8D303D886A6F12B36D40F6971B5547B70FAE62B5A96146F0421CB93D4E51491308EF5D5"
-ARG openjdk_version="11"
+ARG spark_version="4.3.0"
+ARG hadoop_version="3"
+ARG spark_checksum="51a2473d09c74b6b755d3c4158275922fe4fed9c3801d9e48ade6083dc03b45693274020fe0fcf2be2a607a6a828f7159f78609ef913049e98c1882d2d0aab5f"
+ARG openjdk_version="21"
 
 ENV APACHE_SPARK_VERSION="${spark_version}" \
     HADOOP_VERSION="${hadoop_version}"
 
-RUN apt-get update --yes && \
-    apt-get install --yes --no-install-recommends \
-    "openjdk-${openjdk_version}-jre-headless" \
-    ca-certificates-java && \
-    apt-get clean && rm -rf /var/lib/apt/lists/*
+RUN dnf install -y \
+    "java-${openjdk_version}-amazon-corretto-headless" \
+    wget tar gzip && \
+    dnf clean all
 
 # Spark installation
 WORKDIR /tmp
@@ -125,7 +89,7 @@ RUN cp -p "${SPARK_HOME}/conf/spark-defaults.conf.template" "${SPARK_HOME}/conf/
 # pyspark
 RUN pip install --upgrade findspark
 # pyspark
-RUN pip install --upgrade pyspark==3.1.2
+RUN pip install --upgrade pyspark==4.3.0
 
 #
 ENV PYTHONUNBUFFERED=TRUE

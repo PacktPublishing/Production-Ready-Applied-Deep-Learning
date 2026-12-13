@@ -18,7 +18,7 @@ The first step in every Machine Learning (ML) project consists of data collectio
 
 We recommend using anaconda to create virtual environments.
 ```python
-conda create --name bookenv python=3.8
+conda create --name bookenv python=3.13
 conda activate bookenv
 pip install -r requirements
 python <target .py script>

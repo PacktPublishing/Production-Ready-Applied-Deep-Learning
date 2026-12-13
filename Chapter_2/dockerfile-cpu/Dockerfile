@@ -7,8 +7,8 @@
 
 # Below taken from https://github.com/jupyter/docker-stacks/blob/master/scipy-notebook/Dockerfile
 ARG OWNER=jupyter
-ARG BASE_CONTAINER=$OWNER/minimal-notebook
-FROM $BASE_CONTAINER
+ARG BASE_CONTAINER=quay.io/$OWNER/minimal-notebook
+FROM $BASE_CONTAINER:python-3.13
 
 LABEL maintainer="Jupyter Project <jupyter@googlegroups.com>"
 
@@ -55,22 +55,9 @@ RUN conda install --quiet --yes \
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}"
 
-RUN mamba install --yes 'elephas' && \
-      mamba clean --all -f -y && \
-      fix-permissions "${CONDA_DIR}" && \
-      fix-permissions "/home/${NB_USER}"
+RUN pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
 
-RUN conda install --yes pytorch torchvision torchaudio cudatoolkit=11.1 -c pytorch
-
-RUN conda install --yes -c conda-forge pytorch-lightning
-
-# Install facets which does not have a pip or conda package at the moment
-WORKDIR /tmp
-RUN git clone https://github.com/PAIR-code/facets.git && \
-    jupyter nbextension install facets/facets-dist/ --sys-prefix && \
-    rm -rf /tmp/facets && \
-    fix-permissions "${CONDA_DIR}" && \
-    fix-permissions "/home/${NB_USER}"
+RUN pip install pytorch-lightning
 
 # Import matplotlib the first time to build the font cache.
 ENV XDG_CACHE_HOME="/home/${NB_USER}/.cache/"
@@ -102,10 +89,10 @@ USER root
 # Spark dependencies
 # Default values can be overridden at build time
 # (ARGS are in lower case to distinguish them from ENV)
-ARG spark_version="3.1.2"
-ARG hadoop_version="3.2"
-ARG spark_checksum="2385CB772F21B014CE2ABD6B8F5E815721580D6E8BC42A26D70BBCDDA8D303D886A6F12B36D40F6971B5547B70FAE62B5A96146F0421CB93D4E51491308EF5D5"
-ARG openjdk_version="11"
+ARG spark_version="4.3.0"
+ARG hadoop_version="3"
+ARG spark_checksum="51a2473d09c74b6b755d3c4158275922fe4fed9c3801d9e48ade6083dc03b45693274020fe0fcf2be2a607a6a828f7159f78609ef913049e98c1882d2d0aab5f"
+ARG openjdk_version="17"
 
 ENV APACHE_SPARK_VERSION="${spark_version}" \
     HADOOP_VERSION="${hadoop_version}"
@@ -150,9 +137,5 @@ RUN mamba install --quiet --yes \
     mamba clean --all -f -y && \
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}"
-
-RUN pip3 install analytics-zoo
-
-RUN pip3 install BigDL
 
 WORKDIR "${HOME}"

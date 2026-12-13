@@ -15,7 +15,7 @@ from nltk.tokenize import word_tokenize
 import traceback
 from nltk.corpus import stopwords
 # download nltk corpuses
-nltk.download('punkt')
+nltk.download('punkt_tab')
 nltk.download('stopwords')
 print(stopwords.words('english'))
 # create a set of stop words
