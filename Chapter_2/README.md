@@ -20,7 +20,7 @@ We recommend using anaconda to create virtual environments.
 ```python
 conda create --name bookenv python=3.13
 conda activate bookenv
-pip install -r requirements
+pip install -r requirements.txt
 python <target .py script>
 ```
 

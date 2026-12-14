@@ -1,4 +1,4 @@
-> The code on this branch has been updated for recent library releases. For the code as printed in the book, see the [`book-edition` branch](https://github.com/PacktPublishing/Production-Ready-Applied-Deep-Learning/tree/book-edition).
+> The code on this branch has been updated for recent library releases. For the code as printed in the book, see the [`book-edition` tag](https://github.com/PacktPublishing/Production-Ready-Applied-Deep-Learning/tree/book-edition).
 
 ### [Packt Conference : Put Generative AI to work on Oct 11-13 (Virtual)](https://packt.link/JGIEY)
 
