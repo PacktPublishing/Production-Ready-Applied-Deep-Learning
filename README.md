@@ -1,14 +1,4 @@
-> The code on this branch has been updated for recent library releases. For the code as printed in the book, see the [`book-edition` tag](https://github.com/PacktPublishing/Production-Ready-Applied-Deep-Learning/tree/book-edition).
-
-### [Packt Conference : Put Generative AI to work on Oct 11-13 (Virtual)](https://packt.link/JGIEY)
-
-<b><p align='center'>[![Packt Conference](https://hub.packtpub.com/wp-content/uploads/2023/08/put-generative-ai-to-work-packt.png)](https://packt.link/JGIEY)</p></b> 
-3 Days, 20+ AI Experts, 25+ Workshops and Power Talks 
-
-Code: <b>USD75OFF</b>
-
-
-
+> The code on this branch has been updated for recent library releases (Python 3.13, PyTorch 2.15, TensorFlow 2.22, SageMaker Python SDK 3.32). For the code as printed in the book, see the [`book-edition` tag](https://github.com/PacktPublishing/Production-Ready-Applied-Deep-Learning/tree/book-edition).
 
 # Production-Ready Applied Deep Learning
 Learn how to construct and deploy complex models in PyTorch and TensorFlow deep learning Frameworks
